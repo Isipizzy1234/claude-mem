@@ -1,0 +1,56 @@
+{
+  "title": "In This Town: Liar Clouds",
+  "sky": "sunset",
+  "voice": {
+    "provider": "kokoro",
+    "id": "am_michael",
+    "speed": 1.08
+  },
+  "yellow": [
+    "lie",
+    "rain",
+    "cloud",
+    "lying",
+    "never",
+    "soaked",
+    "umbrellas",
+    "sky",
+    "weatherman",
+    "dry"
+  ],
+  "lines": [
+    {
+      "say": "In this town, every time you lie, a tiny rain cloud appears over your head.",
+      "shot": "intro"
+    },
+    {
+      "say": "So everyone knows exactly who's lying.",
+      "shot": "crowd"
+    },
+    {
+      "say": "The car salesman? Never dry.",
+      "shot": "dealer"
+    },
+    {
+      "say": "Kids who say they brushed their teeth get soaked before breakfast.",
+      "shot": "kid"
+    },
+    {
+      "say": "Politicians need umbrellas just to give a speech.",
+      "shot": "politician"
+    },
+    {
+      "say": "And on first dates, everyone keeps checking the sky.",
+      "shot": "date"
+    },
+    {
+      "say": "But the wettest guy in town? The weatherman.",
+      "shot": "weatherman"
+    },
+    {
+      "say": "Would you stay dry in this town?",
+      "shot": "outro"
+    }
+  ],
+  "captionY": 1290
+}
