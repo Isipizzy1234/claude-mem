@@ -469,7 +469,7 @@ for (const s of scenes) {
 }
 
 // ------------------------------------------------------------------ HUD
-const hud = { countdownIcon: "heart", ...(series.hud || {}), ...(ep.hud || {}) };
+const hud = { countdownIcon: "heart", ...(series.hud || {}), ...(typeof ep.hud === "object" ? ep.hud : {}) };
 const daysLeft = ep.daysLeft ?? 30;
 const prog = ep.progress ?? null;
 const hudEvents = [];
@@ -479,7 +479,7 @@ const icons = { heart: heartSvg, clock: "⏳", money: "$", star: "★" };
 const hudHtml = `<template>
   <style>
     #root { position: absolute; inset: 0; pointer-events: none; }
-    #hud { position: absolute; left: 0; right: 0; top: 176px; display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: Montserrat, sans-serif; }
+    #hud { position: absolute; left: 0; right: 0; top: 176px; display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: Montserrat, sans-serif; ${series.hud === false || ep.hud === false ? "display: none;" : ""} }
     #hud .row { display: flex; gap: 14px; align-items: center; }
     #hud .ep { background: ${C.purple}; color: #fff; font-weight: 900; font-size: 30px; padding: 8px 24px; border-radius: 30px; border: 4px solid #fff; letter-spacing: 1px; }
     #hud .days { background: #1d1834; color: ${C.yellow}; font-weight: 900; font-size: 30px; padding: 8px 24px 8px 18px; border-radius: 30px; border: 4px solid #fff; display: flex; align-items: center; gap: 10px; }

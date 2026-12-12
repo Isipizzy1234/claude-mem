@@ -323,6 +323,7 @@ function flies(id, n = 3) {
  * @param {object} o         { x, y, scale, flip, pose, exprs, initial, look:[dx,dy] }
  */
 export function character(id, look, o = {}) {
+  if (look && look.style === "blocky") return blockyCharacter(id, look, o);
   const L = { ...DEFAULT_LOOK, ...look };
   const pose = POSES[o.pose] || POSES.stand;
   const exprs = Array.from(new Set([o.initial || "neutral", ...(o.exprs || [])]));
@@ -344,6 +345,97 @@ export function character(id, look, o = {}) {
       ${accessoriesFront(L)}
     </g>
     ${L.flies ? `<g transform="translate(0 -720)">${flies(id)}</g>` : ""}
+  </g></g>
+</g>`;
+}
+
+// ------------------------------------------------------------------ blocky avatar style
+// Toy-brick game look: cube head, flat block torso and limbs, simple dot face.
+// Uses the same element ids as the round rig, so all scene animation works unchanged.
+const BLOCKY_FACE = { panic: "shock", tired: "sad", gritted: "angry", sleepy: "neutral", smug: "happy", squint: "happy" };
+
+function blockyFace(e, id) {
+  const k = BLOCKY_FACE[e] || e;
+  const eye = (x) => `<rect x="${x - 15}" y="-762" width="30" height="50" rx="15" fill="${C.ink}"/>`;
+  let eyes = eye(-55) + eye(55);
+  let mouth = `<path d="M -45 -665 Q 0 -630 45 -665" fill="none" stroke="${C.ink}" stroke-width="12" stroke-linecap="round"/>`;
+  let extra = "";
+  if (k === "grin" || k === "joy") {
+    mouth = `<path d="M -60 -675 L 60 -675 Q 55 -615 0 -612 Q -55 -615 -60 -675 Z" fill="${C.ink}"/><path d="M -48 -672 L 48 -672 L 44 -655 L -44 -655 Z" fill="#fff"/>`;
+    if (k === "joy") eyes = `<path d="M -75 -725 Q -55 -760 -35 -725 M 35 -725 Q 55 -760 75 -725" fill="none" stroke="${C.ink}" stroke-width="12" stroke-linecap="round"/>`;
+  } else if (k === "shock") {
+    eyes = `<circle cx="-55" cy="-740" r="24" fill="#fff" stroke="${C.ink}" stroke-width="7"/><circle cx="-55" cy="-740" r="9" fill="${C.ink}"/><circle cx="55" cy="-740" r="24" fill="#fff" stroke="${C.ink}" stroke-width="7"/><circle cx="55" cy="-740" r="9" fill="${C.ink}"/>`;
+    mouth = `<ellipse cx="0" cy="-648" rx="24" ry="30" fill="${C.ink}"/>`;
+    if (e === "panic") extra = `<path d="M 125 -820 Q 145 -790 137 -775 Q 125 -763 113 -777 Q 108 -793 125 -820 Z" fill="${C.tear}" stroke="${C.ink}" stroke-width="4"/>`;
+  } else if (k === "sad" || k === "cry") {
+    mouth = `<path d="M -40 -640 Q 0 -675 40 -640" fill="none" stroke="${C.ink}" stroke-width="12" stroke-linecap="round"/>`;
+    extra = `<path d="M -80 -790 L -35 -775 M 80 -790 L 35 -775" stroke="${C.ink}" stroke-width="9" stroke-linecap="round"/>`;
+    if (k === "cry") extra += `<path d="M -62 -712 L -62 -600 M 62 -712 L 62 -600" stroke="${C.tear}" stroke-width="18" stroke-linecap="round"/>`;
+  } else if (k === "angry") {
+    extra = `<path d="M -85 -790 L -30 -770 M 85 -790 L 30 -770" stroke="${C.ink}" stroke-width="10" stroke-linecap="round"/>`;
+    mouth = `<path d="M -40 -650 L 40 -650" stroke="${C.ink}" stroke-width="12" stroke-linecap="round"/>`;
+  } else if (k === "love") {
+    const h = (x) => `<path transform="translate(${x} -738) scale(1.5)" d="M 0 12 C -22 -2, -16 -22, 0 -12 C 16 -22, 22 -2, 0 12 Z" fill="${C.red}"/>`;
+    eyes = h(-55) + h(55);
+  } else if (k === "happy") {
+    mouth = `<path d="M -55 -672 Q 0 -615 55 -672" fill="none" stroke="${C.ink}" stroke-width="12" stroke-linecap="round"/>`;
+  }
+  return `<g id="${id}-xp-${e}" opacity="__OP__">${eyes}${mouth}${extra}</g>`;
+}
+
+function blockyHair(L) {
+  const h = L.hair, st = L.hairStyle;
+  const ink6 = `stroke="${C.ink}" stroke-width="8" stroke-linejoin="round"`;
+  if (st === "bald") return "";
+  if (st === "long" || st === "ponytail") return `<path d="M -170 -900 L 170 -900 L 175 -560 L 120 -560 L 120 -800 L -120 -800 L -120 -560 L -175 -560 Z" fill="${h}" ${ink6}/>`;
+  if (st === "bun") return `<rect x="-165" y="-905" width="330" height="80" rx="18" fill="${h}" ${ink6}/><rect x="-55" y="-975" width="110" height="80" rx="20" fill="${h}" ${ink6}/>`;
+  if (st === "spiky") return `<path d="M -165 -820 L -165 -890 L -120 -940 L -80 -895 L -30 -955 L 15 -895 L 65 -950 L 100 -895 L 165 -930 L 165 -820 Z" fill="${h}" ${ink6}/>`;
+  // default: short block hair with a side fringe
+  return `<path d="M -165 -800 L -165 -905 L 165 -905 L 165 -820 L 40 -820 L 10 -790 L -40 -820 Z" fill="${h}" ${ink6}/>`;
+}
+
+function blockyCharacter(id, look, o) {
+  const L = { skin: "#f5cd30", hair: "#5b3a22", hairStyle: "short", shirt: "#3466f0", pants: "#2f9e5b", shoes: "#1d1b2f", ...look };
+  const pose = POSES[o.pose] || POSES.stand;
+  const exprs = Array.from(new Set([o.initial || "neutral", ...(o.exprs || [])]));
+  const initial = o.initial || "neutral";
+  const ink8 = `stroke="${C.ink}" stroke-width="8" stroke-linejoin="round"`;
+  const sx = (o.flip ? -1 : 1) * (o.scale ?? 1);
+  const ox = 174, oy = -505;
+  const armFill = L.sleeves === false ? L.skin : L.shirt;
+  const arm = (side, ang) => `<g id="${id}-arm${side < 0 ? "L" : "R"}" transform="rotate(${ang} ${side * ox} ${oy})">
+      <rect x="${side * ox - 38}" y="${oy - 20}" width="76" height="190" rx="8" fill="${armFill}" ${ink8}/>
+      <rect x="${side * ox - 38}" y="${oy + 160}" width="76" height="80" rx="8" fill="${L.skin}" ${ink8}/></g>`;
+  let print = "";
+  if (L.printText) print = `<text x="0" y="-370" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="54" fill="#fff" stroke="${C.ink}" stroke-width="6" paint-order="stroke">${esc(L.printText)}</text>`;
+  if (L.print === "heart") print = `<path transform="translate(0 -390) scale(3)" d="M 0 12 C -22 -2, -16 -22, 0 -12 C 16 -22, 22 -2, 0 12 Z" fill="${C.red}" stroke="${C.ink}" stroke-width="2"/>`;
+  const acc = new Set(L.accessory || []);
+  let hat = "";
+  if (acc.has("cap")) hat = `<rect x="-170" y="-915" width="340" height="90" rx="14" fill="${C.red}" ${ink8}/><rect x="-10" y="-845" width="220" height="30" rx="10" fill="${shade(C.red, -0.2)}" ${ink8}/>`;
+  if (acc.has("bow")) hat = `<path d="M 100 -915 L 160 -945 L 160 -885 Z M 100 -915 L 40 -945 L 40 -885 Z" fill="${C.pink}" ${ink8}/>`;
+  if (acc.has("glasses")) hat += `<rect x="-100" y="-775" width="90" height="70" rx="12" fill="none" ${ink8}/><rect x="10" y="-775" width="90" height="70" rx="12" fill="none" ${ink8}/>`;
+  const face = exprs.map((e) => blockyFace(e, id).replace("__OP__", e === initial ? "1" : "0")).join("");
+  // eyelids (blink): same geometry the scene animator expects (top at y=-787, height 104)
+  let lids = "";
+  for (const [k, x] of [["L", -55], ["R", 55]]) {
+    lids += `<clipPath id="${id}-ec${k}"><rect x="${x - 16}" y="-763" width="32" height="52" rx="16"/></clipPath>`;
+    lids += `<g clip-path="url(#${id}-ec${k})"><rect id="${id}-lid${k}" x="${x - 30}" y="-787" width="60" height="104" fill="${L.skin}" transform="matrix(1 0 0 0.001 0 -786.2)"/></g>`;
+  }
+  return `<g id="${id}" transform="translate(${o.x ?? 540} ${o.y ?? 1560}) scale(${sx} ${o.scale ?? 1})">
+  <ellipse cx="0" cy="4" rx="230" ry="26" fill="#000" opacity="0.18"/>
+  <g id="${id}-sq" transform="scale(1 1)"><g id="${id}-rig" transform="scale(1 1)">
+    <rect x="-140" y="-255" width="135" height="255" rx="6" fill="${L.pants}" ${ink8}/>
+    <rect x="5" y="-255" width="135" height="255" rx="6" fill="${L.pants}" ${ink8}/>
+    <rect x="-140" y="-40" width="135" height="40" rx="6" fill="${L.shoes}" ${ink8}/><rect x="5" y="-40" width="135" height="40" rx="6" fill="${L.shoes}" ${ink8}/>
+    <rect x="-145" y="-530" width="290" height="290" rx="10" fill="${L.shirt}" ${ink8}/>
+    ${print}
+    ${arm(-1, pose[0])}${arm(1, pose[1])}
+    <g id="${id}-head">
+      <rect x="-50" y="-590" width="100" height="70" fill="${L.skin}" ${ink8}/>
+      <rect x="-150" y="-880" width="300" height="295" rx="38" fill="${L.skin}" ${ink8}/>
+      ${face}${lids}
+      ${blockyHair(L)}${hat}
+    </g>
   </g></g>
 </g>`;
 }

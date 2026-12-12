@@ -194,6 +194,19 @@ export function background(bg = {}) {
       for (let x = 0; x < W; x += 180) s += `<path d="M ${x} 1480 L ${x} 1920" stroke="#2f3140" stroke-width="6"/>`;
       return s;
     }
+    case "town": {
+      let s = `<rect width="${W}" height="${H}" fill="${bg.sky || "#8fd3ff"}"/>` + cloud(230, 380, 0.9) + cloud(850, 300, 0.7);
+      const blockHouse = (x, w, h, col, roof) => `<rect x="${x}" y="${1480 - h}" width="${w}" height="${h}" fill="${col}" ${ink(7)}/>
+        <rect x="${x - 15}" y="${1480 - h - 60}" width="${w + 30}" height="60" fill="${roof}" ${ink(7)}/>
+        <rect x="${x + w * 0.15}" y="${1480 - h * 0.75}" width="${w * 0.25}" height="${w * 0.25}" fill="#bfe3ff" ${ink(6)}/>
+        <rect x="${x + w * 0.6}" y="${1480 - h * 0.75}" width="${w * 0.25}" height="${w * 0.25}" fill="#bfe3ff" ${ink(6)}/>
+        <rect x="${x + w * 0.38}" y="${1480 - h * 0.38}" width="${w * 0.24}" height="${h * 0.38}" fill="#8a5a3a" ${ink(6)}/>`;
+      s += blockHouse(-30, 290, 420, "#f4a7a7", "#7b6fb3") + blockHouse(800, 300, 380, "#bfe0f2", "#5f6f9f");
+      s += `<rect x="40" y="1280" width="90" height="200" fill="#8a5a3a" ${ink(6)}/><rect x="-10" y="1130" width="190" height="170" fill="#3fae5a" ${ink(7)}/>`;
+      s += `<rect y="1480" width="${W}" height="440" fill="${bg.ground || "#4cb85c"}"/><path d="M 0 1480 L ${W} 1480" ${ink(8)}/>`;
+      for (let y = 1530; y < H; y += 90) for (let x = ((y / 90) % 2) * 45 + 30; x < W; x += 90) s += `<ellipse cx="${x}" cy="${y}" rx="26" ry="12" fill="${shade(bg.ground || "#4cb85c", 0.12)}" stroke="${shade(bg.ground || "#4cb85c", -0.18)}" stroke-width="4"/>`;
+      return s;
+    }
     case "night": {
       const r = rng(7);
       let s = `<rect width="${W}" height="${H}" fill="#151238"/>`;
@@ -381,6 +394,14 @@ function barbell(p) {
     ${p.text ? T(0, -40, p.text, 54, { fill: C.yellow, stroke: C.ink, sw: 9 }) : ""}`;
 }
 
+function counter(p) {
+  const v = String(p.value ?? "0");
+  const w = 150 + v.length * 44;
+  return `<rect x="${-w / 2}" y="-58" width="${w}" height="116" rx="58" fill="${p.bg || "#ffffff"}" ${ink(8)}/>
+    <path transform="translate(${-w / 2 + 62} 2) scale(2.4)" d="M 0 12 C -22 -2, -16 -22, 0 -12 C 16 -22, 22 -2, 0 12 Z" fill="${C.red}" stroke="${C.ink}" stroke-width="2.5"/>
+    ${T(-w / 2 + 112, 28, v, 82, { anchor: "start", fill: p.color || C.ink })}`;
+}
+
 function wallet(p) {
   return `<rect x="-200" y="-130" width="400" height="260" rx="36" fill="#7a4b2a" ${ink(8)}/><path d="M -200 -40 L 200 -40" ${ink(7)}/>
     <rect x="60" y="-20" width="140" height="80" rx="20" fill="#5e3920" ${ink(7)}/><circle cx="110" cy="20" r="14" fill="${C.yellow}" ${ink(5)}/>
@@ -506,7 +527,7 @@ function phone(p, id, ctx) {
 
 // ---------------------------------------------------------------- dispatcher
 
-export const PROP_TYPES = ["barbell", "ring", "photo", "burst", "bubble", "thought", "label", "sticker", "bigText", "chip", "sign", "calendar", "wallet", "scale", "bike", "stand", "hanger", "trash", "door", "money", "phone", "icon", "svg"];
+export const PROP_TYPES = ["counter", "barbell", "ring", "photo", "burst", "bubble", "thought", "label", "sticker", "bigText", "chip", "sign", "calendar", "wallet", "scale", "bike", "stand", "hanger", "trash", "door", "money", "phone", "icon", "svg"];
 
 export function prop(p, id, ctx) {
   switch (p.type) {
@@ -522,6 +543,7 @@ export function prop(p, id, ctx) {
     case "wallet": return wallet(p);
     case "ring": return ring(p);
     case "barbell": return barbell(p);
+    case "counter": return counter(p);
     case "photo": return photo(p);
     case "scale": return scale(p);
     case "bike": return bike(p);

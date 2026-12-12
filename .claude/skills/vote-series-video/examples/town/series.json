@@ -1,0 +1,55 @@
+{
+  "title": "In This Town",
+  "lang": "en",
+  "hero": "kyle",
+  "heroName": "Kyle",
+  "premise": "In this town, a number above your head shows how many people secretly like you. Kyle has always had zero.",
+  "voice": {
+    "provider": "kokoro",
+    "id": "am_michael",
+    "speed": 1.1
+  },
+  "hud": false,
+  "cast": {
+    "kyle": {
+      "style": "blocky",
+      "hair": "#5b3a22",
+      "hairStyle": "short",
+      "shirt": "#3466f0",
+      "pants": "#3a3f52",
+      "shoes": "#1d1b2f"
+    },
+    "ava": {
+      "style": "blocky",
+      "hair": "#e8a33d",
+      "hairStyle": "long",
+      "shirt": "#ff6b9a",
+      "pants": "#6b4ff0",
+      "shoes": "#ffffff",
+      "accessory": [
+        "bow"
+      ]
+    },
+    "lily": {
+      "style": "blocky",
+      "hair": "#3a2a1e",
+      "hairStyle": "bun",
+      "shirt": "#36c26b",
+      "pants": "#2c2f45",
+      "shoes": "#7a4b2a",
+      "accessory": [
+        "glasses"
+      ]
+    },
+    "npc": {
+      "style": "blocky",
+      "hair": "#1d1b2f",
+      "hairStyle": "short",
+      "shirt": "#f5862b",
+      "pants": "#3466f0",
+      "accessory": [
+        "cap"
+      ]
+    }
+  }
+}

@@ -1,0 +1,511 @@
+{
+  "series": "series.json",
+  "episode": 1,
+  "scenes": [
+    {
+      "say": "In this town, everyone has a number above their head.",
+      "bg": {
+        "type": "town"
+      },
+      "camera": "push",
+      "cast": [
+        {
+          "who": "ava",
+          "x": 200,
+          "y": 1640,
+          "scale": 0.62,
+          "face": "happy"
+        },
+        {
+          "who": "kyle",
+          "x": 540,
+          "y": 1660,
+          "scale": 0.72,
+          "face": "neutral"
+        },
+        {
+          "who": "npc",
+          "x": 880,
+          "y": 1640,
+          "scale": 0.62,
+          "face": "happy",
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "type": "sign",
+          "text": "IN THIS TOWN...",
+          "x": 540,
+          "y": 330,
+          "rot": -3,
+          "size": 70,
+          "color": "#6b4ff0"
+        },
+        {
+          "type": "counter",
+          "value": "47",
+          "x": 200,
+          "y": 1000,
+          "scale": 0.8
+        },
+        {
+          "type": "counter",
+          "value": "0",
+          "x": 540,
+          "y": 940,
+          "scale": 0.8
+        },
+        {
+          "type": "counter",
+          "value": "12",
+          "x": 880,
+          "y": 1000,
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "say": "It shows how many people secretly like you.",
+      "bg": {
+        "type": "town"
+      },
+      "camera": "punch",
+      "cast": [
+        {
+          "who": "ava",
+          "x": 540,
+          "y": 1680,
+          "scale": 0.9,
+          "face": "happy"
+        }
+      ],
+      "props": [
+        {
+          "type": "counter",
+          "value": "47",
+          "x": 540,
+          "y": 780
+        },
+        {
+          "type": "chip",
+          "text": "= people who secretly like you",
+          "x": 540,
+          "y": 580,
+          "size": 40,
+          "at": "w:secretly"
+        },
+        {
+          "type": "icon",
+          "name": "heart",
+          "size": 110,
+          "x": 200,
+          "y": 700,
+          "at": "w:like"
+        },
+        {
+          "type": "icon",
+          "name": "heart",
+          "size": 90,
+          "x": 880,
+          "y": 620,
+          "at": "w:like+0.2",
+          "sfx": false
+        }
+      ]
+    },
+    {
+      "say": "Ava has forty-seven. Everyone loves Ava.",
+      "text": "Ava has 47. Everyone loves Ava.",
+      "bg": {
+        "type": "town"
+      },
+      "cast": [
+        {
+          "who": "npc",
+          "x": 170,
+          "y": 1660,
+          "scale": 0.6,
+          "face": "love"
+        },
+        {
+          "who": "ava",
+          "x": 540,
+          "y": 1680,
+          "scale": 0.82,
+          "face": "grin",
+          "pose": "wave"
+        },
+        {
+          "who": "lily",
+          "x": 900,
+          "y": 1660,
+          "scale": 0.6,
+          "face": "neutral",
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "type": "counter",
+          "value": "47",
+          "x": 540,
+          "y": 860,
+          "at": "w:forty-seven"
+        },
+        {
+          "type": "sticker",
+          "text": "POPULAR",
+          "x": 820,
+          "y": 600,
+          "rot": 8,
+          "color": "#ff6b9a",
+          "at": "w:loves"
+        }
+      ]
+    },
+    {
+      "say": "And Kyle? Kyle has zero. Every single day.",
+      "text": "And Kyle? Kyle has 0. Every single day.",
+      "bg": {
+        "type": "town"
+      },
+      "camera": "push",
+      "cast": [
+        {
+          "who": "kyle",
+          "x": 540,
+          "y": 1680,
+          "scale": 0.9,
+          "face": "neutral",
+          "faces": [
+            [
+              "w:zero",
+              "sad"
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "counter",
+          "value": "0",
+          "x": 540,
+          "y": 780,
+          "at": "w:zero",
+          "color": "#e8414b",
+          "sfx": "error"
+        },
+        {
+          "type": "chip",
+          "text": "Monday: 0",
+          "x": 260,
+          "y": 560,
+          "size": 38,
+          "at": "w:every"
+        },
+        {
+          "type": "chip",
+          "text": "Tuesday: 0",
+          "x": 800,
+          "y": 560,
+          "size": 38,
+          "at": "w:single"
+        }
+      ]
+    },
+    {
+      "say": "So Kyle tries everything. A new haircut.",
+      "bg": {
+        "type": "town",
+        "sky": "#ffc9a8"
+      },
+      "cast": [
+        {
+          "who": "kyle",
+          "x": 540,
+          "y": 1680,
+          "scale": 0.9,
+          "face": "grin",
+          "pose": "hips",
+          "lookOverride": {
+            "hairStyle": "spiky",
+            "hair": "#ffd23f"
+          }
+        }
+      ],
+      "props": [
+        {
+          "type": "counter",
+          "value": "0",
+          "x": 540,
+          "y": 780
+        },
+        {
+          "type": "sticker",
+          "text": "NEW HAIR",
+          "x": 820,
+          "y": 560,
+          "rot": 8,
+          "at": "w:haircut"
+        }
+      ]
+    },
+    {
+      "say": "The gym.",
+      "bg": {
+        "type": "gym"
+      },
+      "shake": [
+        "w:gym"
+      ],
+      "cast": [
+        {
+          "who": "kyle",
+          "x": 540,
+          "y": 1680,
+          "scale": 0.9,
+          "face": "angry",
+          "pose": "armsUp",
+          "lookOverride": {
+            "hairStyle": "spiky",
+            "hair": "#ffd23f",
+            "sleeves": false
+          }
+        }
+      ],
+      "props": [
+        {
+          "type": "barbell",
+          "x": 540,
+          "y": 980,
+          "scale": 0.9
+        },
+        {
+          "type": "counter",
+          "value": "0",
+          "x": 540,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "say": "Even the most expensive sneakers in town.",
+      "bg": {
+        "type": "town"
+      },
+      "cast": [
+        {
+          "who": "kyle",
+          "x": 540,
+          "y": 1680,
+          "scale": 0.9,
+          "face": "happy",
+          "lookOverride": {
+            "hairStyle": "spiky",
+            "hair": "#ffd23f",
+            "shoes": "#e8414b"
+          }
+        }
+      ],
+      "props": [
+        {
+          "type": "counter",
+          "value": "0",
+          "x": 540,
+          "y": 780
+        },
+        {
+          "type": "label",
+          "text": "$400 sneakers",
+          "x": 840,
+          "y": 1200,
+          "toX": -200,
+          "toY": 440,
+          "at": "w:sneakers"
+        }
+      ]
+    },
+    {
+      "say": "Still. Zero.",
+      "text": "Still. 0.",
+      "bg": {
+        "type": "sunburst",
+        "color": "#3a2d72"
+      },
+      "camera": "pull",
+      "cast": [
+        {
+          "who": "kyle",
+          "x": 540,
+          "y": 1760,
+          "scale": 1.0,
+          "face": "sad",
+          "faces": [
+            [
+              "w:zero",
+              "cry"
+            ]
+          ],
+          "lookOverride": {
+            "hairStyle": "spiky",
+            "hair": "#ffd23f"
+          }
+        }
+      ],
+      "props": [
+        {
+          "type": "bigText",
+          "text": "0",
+          "x": 540,
+          "y": 560,
+          "size": 220,
+          "at": "w:zero",
+          "sfx": "impact-bass-1"
+        }
+      ]
+    },
+    {
+      "say": "Then one morning, Kyle wakes up. And his number says one.",
+      "text": "Then one morning, Kyle wakes up. And his number says 1.",
+      "bg": {
+        "type": "room",
+        "poster": "GAME ON",
+        "posterColor": "#3466f0",
+        "window": true
+      },
+      "flash": [
+        "w:one#2"
+      ],
+      "shake": [
+        "w:one#2"
+      ],
+      "cast": [
+        {
+          "who": "kyle",
+          "x": 540,
+          "y": 1680,
+          "scale": 0.9,
+          "face": "sleepy",
+          "faces": [
+            [
+              "w:number",
+              "neutral"
+            ],
+            [
+              "w:one#2",
+              "shock"
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "counter",
+          "value": "0",
+          "x": 540,
+          "y": 780,
+          "exit": "w:one#2-0.05"
+        },
+        {
+          "type": "counter",
+          "value": "1",
+          "x": 540,
+          "y": 780,
+          "at": "w:one#2",
+          "bg": "#ffd23f",
+          "sfx": "impact-bass-1"
+        },
+        {
+          "type": "burst",
+          "text": "WHAT?!",
+          "shape": "none",
+          "x": 820,
+          "y": 560,
+          "rot": 8,
+          "size": 90,
+          "at": "w:one#2+0.3",
+          "sfx": false
+        }
+      ]
+    },
+    {
+      "say": "Somebody in this town secretly likes Kyle. But who?",
+      "bg": {
+        "type": "town"
+      },
+      "camera": "push",
+      "cast": [
+        {
+          "who": "kyle",
+          "x": 540,
+          "y": 1680,
+          "scale": 0.9,
+          "face": "joy",
+          "faces": [
+            [
+              "w:who",
+              "shock"
+            ]
+          ],
+          "lookAt": [
+            12,
+            0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "counter",
+          "value": "1",
+          "x": 540,
+          "y": 780,
+          "bg": "#ffd23f"
+        },
+        {
+          "type": "burst",
+          "text": "?",
+          "shape": "none",
+          "x": 840,
+          "y": 620,
+          "size": 160,
+          "at": "w:who"
+        },
+        {
+          "type": "burst",
+          "text": "?",
+          "shape": "none",
+          "x": 240,
+          "y": 620,
+          "size": 120,
+          "at": "w:who+0.2",
+          "sfx": false
+        }
+      ]
+    },
+    {
+      "kind": "vote",
+      "say": [
+        "Who secretly likes Kyle?",
+        "Option A: Ava, the most popular girl in town.",
+        "Option B: Lily, the quiet girl next door.",
+        "Comment A or B. Part two is coming tomorrow!"
+      ],
+      "face": "joy",
+      "question": "WHO SECRETLY LIKES KYLE?",
+      "questionAt": "w:who",
+      "a": {
+        "text": "Ava, the popular girl",
+        "icon": "star",
+        "at": "L1"
+      },
+      "b": {
+        "text": "Lily, the girl next door",
+        "icon": "heart",
+        "at": "L2"
+      },
+      "cta": "Comment A or B below!",
+      "ctaAt": "L3"
+    }
+  ]
+}
