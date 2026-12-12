@@ -1,0 +1,17 @@
+{
+  "title": "In This Town: Bank Balance",
+  "sky": "day",
+  "voice": { "provider": "kokoro", "id": "am_michael", "speed": 1.08 },
+  "yellow": ["balance", "rich", "minus", "million", "twelve", "dollars", "looks", "green", "day", "yours"],
+  "lines": [
+    { "say": "In this town, your bank balance floats right above your head.", "shot": "intro" },
+    { "say": "So nobody can fake being rich anymore.", "shot": "crowd" },
+    { "say": "The guy with the sports car? Minus forty-seven thousand.", "shot": "flex" },
+    { "say": "The old man feeding pigeons? Four point two million.", "shot": "grandpa" },
+    { "say": "The influencer with the private jet pics has twelve dollars.", "shot": "influencer" },
+    { "say": "First dates are over the second someone looks up.", "shot": "date" },
+    { "say": "On payday, the whole town glows green. For about one day.", "shot": "payday" },
+    { "say": "So what would yours say?", "shot": "outro" }
+  ],
+  "captionY": 1290
+}
